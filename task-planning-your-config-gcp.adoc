@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: task-planning-your-config-gcp.html
-keywords: license, disk, ebs, storage, size, write speed, volume usage, capacity, limit, configurations, virtual machine, vm, regions, supported disks, disk types, use profile, thin provisioning, deduplication, compression, shared instance, dedicated instance, write speed, high write speed, normal write speed, network information, worksheet, limit, limits, storage limits, volume limit, aggregate limit, maximum volume size, maximum aggregate size, supported machine types, supported virtual machines, supported vms, supported instances
+keywords: license, disk, ebs, storage, size, write speed, volume usage, capacity, limit, configurations, virtual machine, vm, regions, supported disks, disk types, use profile, thin provisioning, deduplication, compression, shared instance, dedicated instance, write speed, high write speed, normal write speed, network information, worksheet, limit, limits, storage limits, volume limit, aggregate limit, maximum volume size, maximum aggregate size, supported machine types, supported virtual machines, supported vms, supported instances, assured workloads, data boundary, eu data boundary
 summary: When you deploy Cloud Volumes ONTAP, you can choose a preconfigured system that matches your workload requirements, or you can create your own configuration. If you choose your own configuration, you should understand the options available to you.
 ---
 
@@ -25,6 +25,17 @@ Several licensing options are available for Cloud Volumes ONTAP. Each option ena
 == Choose a supported region
 
 Cloud Volumes ONTAP is supported in most Google Cloud regions. https://www.netapp.com/cloud-volumes-ontap/supported-regions/[View the full list of supported regions^].
+
+== Check support for Google Cloud Data Boundaries
+
+If your organization uses Google Cloud Data Boundaries to meet data residency requirements, you can deploy Cloud Volumes ONTAP in a project that is in an Assured Workloads folder. Cloud Volumes ONTAP supports only the EU Data Boundary control package. Other control packages aren't supported.
+
+Deploy in a region that your control package permits. Data remains in your project and the region that you select unless you configure cross-region replication. You keep custody of your encryption keys when you use Google Cloud KMS customer-managed keys or an external key manager through KMIP.
+
+Support for Google Cloud Data Boundaries doesn't add a Cloud Volumes ONTAP license or feature charge. Your Cloud Volumes ONTAP license and Google Cloud infrastructure charges continue to apply. Google manages Assured Workloads licensing and support terms separately.
+
+* https://cloud.google.com/assured-workloads/docs/overview[Learn more about Assured Workloads^]
+* link:task-setting-up-gcp-encryption.html[Use customer-managed encryption keys with Cloud Volumes ONTAP]
 
 == Choose a supported machine type
 

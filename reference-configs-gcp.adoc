@@ -423,6 +423,8 @@ Check this table to understand the VM variant and the number of LSSDs supported 
 
 For Google Cloud region support, see https://www.netapp.com/cloud-volumes-ontap/supported-regions/[Cloud Volumes Global Regions^].
 
+If you deploy in a project that uses Google Cloud Data Boundaries, use only regions that your Assured Workloads control package permits. For details, refer to link:task-planning-your-config-gcp.html#check-support-for-google-cloud-data-boundaries[Check support for Google Cloud Data Boundaries].
+
 
 
 //BLUEXPDOC-322
