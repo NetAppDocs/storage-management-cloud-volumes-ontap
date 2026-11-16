@@ -22,9 +22,9 @@ You need the following before you begin.
 [[licensing]]
 * A Console agent that's up and running.
 
-** You should have a https://docs.netapp.com/us-en/bluexp-setup-admin/task-quick-start-connector-aws.html[Console agent that is associated with your system^].
+** You should have a https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-aws.html[Console agent that is associated with your system^].
 
-** https://docs.netapp.com/us-en/bluexp-setup-admin/concept-connectors.html[You should be prepared to leave the Console agent running at all times^].
+** https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html[You should be prepared to leave the Console agent running at all times^].
 
 * An understanding of the configuration that you want to use.
 +
@@ -50,13 +50,13 @@ Immediately after you create the system, the Console launches a test instance in
 
 . From the left navigation menu, select *Storage > Management*.
 
-. [[subscribe]]On the *Systems* page, click *Add System* and follow the prompts.
+. [[subscribe]]On the *Systems* page, select *Add System* and follow the prompts.
 
 . Select *Amazon Web Services* and *Cloud Volumes ONTAP Single Node*.
 
-. Select *Advanced create*. Because the *Quick create* mode is selected by default, you might see a message for default values. Click *Continue*.
+. Select *Advanced create*. Because the *Quick create* mode is selected by default, you might see a message for default values. Select *Continue*.
 
-. If you're prompted, https://docs.netapp.com/us-en/bluexp-setup-admin/task-quick-start-connector-aws.html[create a Console agent^].
+. If you're prompted, https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-aws.html[create a Console agent^].
 
 . *Details and Credentials*: Optionally change the AWS credentials and subscription, enter a system name, add tags if needed, and then enter a password.
 +
@@ -79,9 +79,9 @@ For information about tags, refer to https://docs.aws.amazon.com/AWSEC2/latest/U
 
 | Edit Credentials | Choose the AWS credentials associated with the account where you want to deploy this system. You can also associate the AWS marketplace subscription to use with this Cloud Volumes ONTAP system.
 
-Click *Add Subscription* to associate the selected credentials with a new AWS marketplace subscription. The subscription can be for an annual contract or to pay for Cloud Volumes ONTAP at an hourly rate.
+Select *Add Subscription* to associate the selected credentials with a new AWS marketplace subscription. The subscription can be for an annual contract or to pay for Cloud Volumes ONTAP at an hourly rate.
 
-https://docs.netapp.com/us-en/bluexp-setup-admin/task-adding-aws-accounts.html[Learn how to add additional AWS credentials to NetApp Console^].
+https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html[Learn how to add additional AWS credentials to NetApp Console^].
 
 |===
 //+
@@ -89,17 +89,17 @@ https://docs.netapp.com/us-en/bluexp-setup-admin/task-adding-aws-accounts.html[L
 //+
 //video::096e1740-d115-44cf-8c27-b051011611eb[panopto, title="Subscribe to the Console from the AWS marketplace"]
 //+
-TIP: If multiple IAM users work in the same AWS account, then each user needs to subscribe. After the first user subscribes, the AWS marketplace informs subsequent users that they're already subscribed, as shown in the image below. While a subscription is in place for the AWS _account_, each IAM user needs to associate themselves with that subscription. If you see the message shown below, click the *click here* link to go to the Console website and complete the process.
+TIP: If multiple IAM users work in the same AWS account, then each user needs to subscribe. After the first user subscribes, the AWS marketplace informs subsequent users that they're already subscribed, as shown in the image below. While a subscription is in place for the AWS _account_, each IAM user needs to associate themselves with that subscription. If you see the message shown below, select the *click here* link to go to the Console website and complete the process.
 image:screenshot_aws_marketplace.gif["A screenshot that shows the subscription page for the Console for Cloud Volumes ONTAP when the AWS account already has a subscription, but a particular IAM user might not."]
 
 . *Services*: Keep the services enabled or disable the individual services that you don't want to use with Cloud Volumes ONTAP.
 +
-* https://docs.netapp.com/us-en/bluexp-classification/concept-cloud-compliance.html[Learn more about NetApp Data Classification^]
-* https://docs.netapp.com/us-en/bluexp-backup-recovery/concept-backup-to-cloud.html[Learn more about NetApp Backup and Recovery^]
+* https://docs.netapp.com/us-en/data-services-data-classification/concept-cloud-compliance.html[Learn more about NetApp Data Classification^]
+* https://docs.netapp.com/us-en/data-services-backup-recovery/concept-backup-to-cloud.html[Learn more about NetApp Backup and Recovery^]
 +
 TIP: If you would like to utilize WORM and data tiering, you must disable Backup and Recovery and deploy a Cloud Volumes ONTAP system with version 9.8 or above. 
 
-. *Location & Connectivity*: Enter the network information that you recorded in the https://docs.netapp.com/us-en/bluexp-cloud-volumes-ontap/task-planning-your-config.html#collect-networking-information[AWS worksheet^].
+. *Location & Connectivity*: Enter the network information that you recorded in the https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-planning-your-config.html#collect-networking-information[AWS worksheet^].
 +
 The following table describes fields for which you might need guidance:
 +
@@ -134,11 +134,11 @@ link:concept-security.html#encryption-of-data-at-rest[Learn more about supported
 * link:concept-licensing.html[Learn about licensing options for Cloud Volumes ONTAP^].
 * link:task-set-up-licensing-aws.html[Learn how to set up licensing^].
 
-. *Cloud Volumes ONTAP Configuration* (annual AWS marketplace contract only): Review the default configuration and click *Continue* or click *Change Configuration* to select your own configuration.
+. *Cloud Volumes ONTAP Configuration* (annual AWS marketplace contract only): Review the default configuration and select *Continue* or select *Change Configuration* to select your own configuration.
 +
 If you keep the default configuration, then you only need to specify a volume and then review and approve the configuration.
 
-. *Preconfigured Packages*: Select one of the packages to quickly launch Cloud Volumes ONTAP, or click *Change Configuration* to select your own configuration.
+. *Preconfigured Packages*: Select one of the packages to quickly launch Cloud Volumes ONTAP, or select *Change Configuration* to select your own configuration.
 +
 If you choose one of the packages, then you only need to specify a volume and then review and approve the configuration.
 
@@ -177,7 +177,7 @@ WORM can't be enabled if data tiering was enabled for Cloud Volumes ONTAP versio
 link:concept-worm.html[Learn more about WORM storage^].
 .. If you activate WORM storage, select the retention period. 
 
-. *Create Volume*: Enter details for the new volume or click *Skip*.
+. *Create Volume*: Enter details for the new volume or select *Skip*.
 +
 link:concept-client-protocols.html[Learn about supported client protocols and versions^].
 +
@@ -210,30 +210,30 @@ If you configure AWS Managed Microsoft AD as the AD server for Cloud Volumes ONT
 
 | DNS Domain | The DNS domain for the Cloud Volumes ONTAP storage virtual machine (SVM). In most cases, the domain is the same as the AD domain.
 
-| NTP Server | Select *Use Active Directory Domain* to configure an NTP server using the Active Directory DNS. If you need to configure an NTP server using a different address, then you should use the API. Refer to the https://docs.netapp.com/us-en/bluexp-automation/index.html[NetApp Console automation docs^] for details.
+| NTP Server | Select *Use Active Directory Domain* to configure an NTP server using the Active Directory DNS. If you need to configure an NTP server using a different address, then you should use the API. Refer to the https://docs.netapp.com/us-en/console-automation/index.html[NetApp Console automation docs^] for details.
 
 Note that you can configure an NTP server only when creating a CIFS server. It's not configurable after you create the CIFS server.
 |===
 
 . *Usage Profile, Disk Type, and Tiering Policy*: Choose whether you want to enable storage efficiency features and edit the volume tiering policy, if needed.
 +
-For more information, refer to link:https://docs.netapp.com/us-en/bluexp-cloud-volumes-ontap/task-planning-your-config.html#choose-a-volume-usage-profile[Understanding volume usage profiles^], link:concept-data-tiering.html[Data tiering overview^], and https://kb.netapp.com/Cloud/Cloud_Volumes_ONTAP/What_Inline_Storage_Efficiency_features_are_supported_with_CVO#[KB: What Inline Storage Efficiency features are supported with CVO?^]
+For more information, refer to link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-planning-your-config.html#choose-a-volume-usage-profile[Understanding volume usage profiles^], link:concept-data-tiering.html[Data tiering overview^], and https://kb.netapp.com/Cloud/Cloud_Volumes_ONTAP/What_Inline_Storage_Efficiency_features_are_supported_with_CVO#[KB: What Inline Storage Efficiency features are supported with CVO?^]
 
 . *Review & Approve*: Review and confirm your selections.
 
 .. Review details about the configuration.
 
-.. Click *More information* to review details about support and the AWS resources that the Console will purchase.
+.. Select *More information* to review details about support and the AWS resources that the Console will purchase.
 
 .. Select the *I understand...* check boxes.
 
-.. Click *Go*.
+.. Select *Go*.
 
 .Result
 
 The Console launches the Cloud Volumes ONTAP instance. You can track the progress on the *Audit* page.
 
-If you have any issues launching the Cloud Volumes ONTAP instance, review the failure message. You can also select the system and click *Re-create environment*.
+If you have any issues launching the Cloud Volumes ONTAP instance, review the failure message. You can also select the system and select *Re-create environment*.
 
 For additional help, go to https://mysupport.netapp.com/site/products/all/details/cloud-volumes-ontap/guideme-tab[NetApp Cloud Volumes ONTAP Support^].
 
@@ -264,7 +264,7 @@ Immediately after you create the Cloud Volumes ONTAP system, the Console launche
 
 . From the left navigation menu, select *Storage > Management*.
 
-. On the *Systems* page, click *Add System* and follow the prompts.
+. On the *Systems* page, select *Add System* and follow the prompts.
 
 . Select *Amazon Web Services* and *Cloud Volumes ONTAP HA*.
 +
@@ -295,11 +295,11 @@ For information about tags, refer to https://docs.aws.amazon.com/AWSEC2/latest/U
 
 | Edit Credentials | Choose the AWS credentials and marketplace subscription to use with this Cloud Volumes ONTAP system.
 
-Click *Add Subscription* to associate the selected credentials with a new AWS marketplace subscription. The subscription can be for an annual contract or to pay for Cloud Volumes ONTAP at an hourly rate.
+Select *Add Subscription* to associate the selected credentials with a new AWS marketplace subscription. The subscription can be for an annual contract or to pay for Cloud Volumes ONTAP at an hourly rate.
 
-If you purchased a license directly from NetApp (bring your own license (BYOL)), then an AWS subscription isn't required. NetApp has restricted the purchase, extension, and renewal of BYOL licensing. For more information, refer to https://docs.netapp.com/us-en/bluexp-cloud-volumes-ontap/whats-new.html#restricted-availability-of-byol-licensing-for-cloud-volumes-ontap[Restricted availability of BYOL licensing for Cloud Volumes ONTAP^].
+If you purchased a license directly from NetApp (Bring-Your-Own License or BYOL), then an AWS subscription isn't required. NetApp has restricted the purchase, extension, and renewal of BYOL licensing. For more information, refer to https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/whats-new.html#restricted-availability-of-byol-licensing-for-cloud-volumes-ontap[Restricted availability of BYOL licensing for Cloud Volumes ONTAP^].
 
-https://docs.netapp.com/us-en/bluexp-setup-admin/task-adding-aws-accounts.html[Learn how to add additional AWS credentials to the Console^].
+https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html[Learn how to add additional AWS credentials to the Console^].
 
 |===
 //+
@@ -307,13 +307,13 @@ https://docs.netapp.com/us-en/bluexp-setup-admin/task-adding-aws-accounts.html[L
 //+
 //video::096e1740-d115-44cf-8c27-b051011611eb[panopto, title="Subscribe to the Console from the AWS marketplace"]
 //+
-TIP: If multiple IAM users work in the same AWS account, then each user needs to subscribe. After the first user subscribes, the AWS marketplace informs subsequent users that they're already subscribed, as shown in the image below. While a subscription is in place for the AWS _account_, each IAM user needs to associate themselves with that subscription. If you see the message shown below, click the *click here* link to go to the Console website and complete the process.
+TIP: If multiple IAM users work in the same AWS account, then each user needs to subscribe. After the first user subscribes, the AWS marketplace informs subsequent users that they're already subscribed, as shown in the image below. While a subscription is in place for the AWS _account_, each IAM user needs to associate themselves with that subscription. If you see the message shown below, select the *click here* link to go to the Console website and complete the process.
 image:screenshot_aws_marketplace.gif[A screenshot that shows the subscription page for the Console for Cloud Volumes ONTAP when the AWS account already has a subscription, but a particular IAM user might not.]
 
 . *Services*: Keep the services enabled or disable the individual services that you don't want to use with this Cloud Volumes ONTAP system.
 +
-* https://docs.netapp.com/us-en/bluexp-classification/concept-cloud-compliance.html[Learn more about NetApp Data Classification^]
-* https://docs.netapp.com/us-en/bluexp-backup-recovery/task-backup-to-s3.html[Learn more about Backup and Recovery^]
+* https://docs.netapp.com/us-en/data-services-data-classification/concept-cloud-compliance.html[Learn more about NetApp Data Classification^]
+* https://docs.netapp.com/us-en/data-services-backup-recovery/task-backup-to-s3.html[Learn more about Backup and Recovery^]
 +
 TIP: If you would like to utilize WORM and data tiering, you must disable Backup and Recovery and deploy a Cloud Volumes ONTAP system with version 9.8 or above. 
 
@@ -343,7 +343,7 @@ The following table describes fields for which you might need guidance:
 
 . *Floating IPs*: If you chose multiple AZs, specify the floating IP addresses.
 +
-The IP addresses must be outside of the CIDR block for all VPCs in the region. For additional details, refer to link:https://docs.netapp.com/us-en/bluexp-cloud-volumes-ontap/reference-networking-aws.html#requirements-for-ha-pairs-in-multiple-azs[AWS networking requirements for Cloud Volumes ONTAP HA in multiple AZs^].
+The IP addresses must be outside of the CIDR block for all VPCs in the region. For additional details, refer to link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/reference-networking-aws.html#requirements-for-ha-pairs-in-multiple-azs[AWS networking requirements for Cloud Volumes ONTAP HA in multiple AZs^].
 
 . *Route Tables*: If you chose multiple AZs, select the route tables that should include routes to the floating IP addresses.
 +
@@ -364,11 +364,11 @@ link:concept-security.html#encryption-of-data-at-rest[Learn more about supported
 * link:concept-licensing.html[Learn about licensing options for Cloud Volumes ONTAP^].
 * link:task-set-up-licensing-aws.html[Learn how to set up licensing^].
 
-. *Cloud Volumes ONTAP Configuration* (annual AWS Marketplace contract only): Review the default configuration and click *Continue* or click *Change Configuration* to select your own configuration.
+. *Cloud Volumes ONTAP Configuration* (annual AWS Marketplace contract only): Review the default configuration and select *Continue* or select *Change Configuration* to select your own configuration.
 +
 If you keep the default configuration, then you only need to specify a volume and then review and approve the configuration.
 
-. *Preconfigured Packages* (hourly or BYOL only): Select one of the packages to quickly launch Cloud Volumes ONTAP, or click *Change Configuration* to select your own configuration.
+. *Preconfigured Packages* (hourly or BYOL only): Select one of the packages to quickly launch Cloud Volumes ONTAP, or select *Change Configuration* to select your own configuration.
 +
 If you choose one of the packages, then you only need to specify a volume and then review and approve the configuration.
 
@@ -407,7 +407,7 @@ WORM can't be enabled if data tiering was enabled for Cloud Volumes ONTAP versio
 link:concept-worm.html[Learn more about WORM storage^].
 .. If you activate WORM storage, select the retention period. 
 
-. *Create Volume*: Enter details for the new volume or click *Skip*.
+. *Create Volume*: Enter details for the new volume or select *Skip*.
 +
 link:concept-client-protocols.html[Learn about supported client protocols and versions^].
 +
@@ -440,30 +440,30 @@ If you configure AWS Managed Microsoft AD as the AD server for Cloud Volumes ONT
 
 | DNS Domain | The DNS domain for the Cloud Volumes ONTAP storage virtual machine (SVM). In most cases, the domain is the same as the AD domain.
 
-| NTP Server | Select *Use Active Directory Domain* to configure an NTP server using the Active Directory DNS. If you need to configure an NTP server using a different address, then you should use the API. Refer to the https://docs.netapp.com/us-en/bluexp-automation/index.html[NetApp Console automation docs^] for details.
+| NTP Server | Select *Use Active Directory Domain* to configure an NTP server using the Active Directory DNS. If you need to configure an NTP server using a different address, then you should use the API. Refer to the https://docs.netapp.com/us-en/console-automation/index.html[NetApp Console automation docs^] for details.
 
 Note that you can configure an NTP server only when creating a CIFS server. It's not configurable after you create the CIFS server.
 |===
 
 . *Usage Profile, Disk Type, and Tiering Policy*: Choose whether you want to enable storage efficiency features and edit the volume tiering policy, if needed.
 +
-For more information, refer to link:https://docs.netapp.com/us-en/bluexp-cloud-volumes-ontap/task-planning-your-config.html#choose-a-volume-usage-profile[Choose a volume usage profile^] and link:concept-data-tiering.html[Data tiering overview^].
+For more information, refer to link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-planning-your-config.html#choose-a-volume-usage-profile[Choose a volume usage profile^] and link:concept-data-tiering.html[Data tiering overview^].
 
 . *Review & Approve*: Review and confirm your selections.
 
 .. Review details about the configuration.
 
-.. Click *More information* to review details about support and the AWS resources that the Console will purchase.
+.. Select *More information* to review details about support and the AWS resources that the Console will purchase.
 
 .. Select the *I understand...* check boxes.
 
-.. Click *Go*.
+.. Select *Go*.
 
 .Result
 
 The Console launches the Cloud Volumes ONTAP HA pair. You can track the progress on the *Audit* page.
 
-If you experience any issues launching the HA pair, review the failure message. You can also select the system and click Re-create environment.
+If you experience any issues launching the HA pair, review the failure message. You can also select the system and select Re-create environment.
 
 
 .After you finish
@@ -476,7 +476,10 @@ Quotas enable you to restrict or track the disk space and number of files used b
 [CAUTION]
 After the deployment process completes, do not modify the system-generated Cloud Volumes ONTAP configurations in the AWS cloud portal, especially the system tags. Any changes made to these configurations may lead to unexpected behavior or data loss.
 
+include::_include/private-mode-deployment.adoc[]
+
 .Related links 
 
+* link:task-onboard-cvo-aws-marketplace.html[Subscribe and deploy Cloud Volumes ONTAP from AWS Marketplace]
 * link:task-planning-your-config.html[Planning your Cloud Volumes ONTAP configuration]
 * link:task-quick-deploy-aws.html[Deploy Cloud Volumes ONTAP in AWS using quick deployment]

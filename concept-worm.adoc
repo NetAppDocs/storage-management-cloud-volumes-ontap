@@ -15,7 +15,7 @@ summary: You can activate write once, read many (WORM) storage on a Cloud Volume
 [.lead]
 You can activate write once, read many (WORM) storage on a Cloud Volumes ONTAP system to retain files in unmodified form for a specified retention period. Cloud WORM storage is powered by SnapLock technology, which means WORM files are protected at the file level.
 
-The WORM feature is available for use with bring your own license (BYOL) and marketplace subscriptions for your licenses at no additional cost. Contact your NetApp sales representative to add WORM to your current license.
+The WORM feature is available for use with your marketplace subscriptions and Bring-Your-Own License (BYOL) at no additional cost. Contact your NetApp sales representative to add WORM to your current license.
 
 == How WORM storage works
 
@@ -45,7 +45,7 @@ You can activate WORM storage on a Cloud Volumes ONTAP system when you add a new
 
 You can use an application to commit files to WORM over NFS or CIFS, or use the ONTAP CLI to autocommit files to WORM automatically. You can also use a WORM appendable file to retain data that is written incrementally, like log information. For information, refer to https://docs.netapp.com/us-en/ontap/snaplock/commit-files-worm-state-manual-task.html#commit-files-to-worm-manually[Commit files to WORM using ONTAP SnapLock^].
 
-After you activate WORM storage on a Cloud Volumes ONTAP system, you must use the ONTAP CLI for all management of WORM storage. For instructions, refer to the http://docs.netapp.com/ontap-9/topic/com.netapp.doc.pow-arch-con/home.html[ONTAP documentation on SnapLock^].
+After you activate WORM storage on a Cloud Volumes ONTAP system, you must use the ONTAP CLI for all management of WORM storage. For instructions, refer to the link:https://docs.netapp.com/us-en/ontap/snaplock/index.html[ONTAP documentation on SnapLock^].
 
 == Enabling WORM on a Cloud Volumes ONTAP system
 
@@ -58,13 +58,13 @@ You can enable WORM storage when creating a Cloud Volumes ONTAP system on the Co
 
 .Steps
 . On the *Systems* page, double-click the name of the system on which you want to enable WORM.
-. On the Overview tab, click the Features panel and then click the pencil icon next to *WORM*.
+. On the Overview tab, select the Features panel and then select the pencil icon next to *WORM*.
 +
 If WORM is already enabled on the system, the pencil icon is disabled.
 . On the *WORM* page, set the retention period for the cluster Compliance Clock.
 +
 For more information, refer to the https://docs.netapp.com/us-en/ontap/snaplock/initialize-complianceclock-task.html[ONTAP documentation: Initialize the Compliance Clock^].
-. Click *Set*.
+. Select *Set*.
 
 .After you finish
 You can verify the status of *WORM* on the Features panel. 

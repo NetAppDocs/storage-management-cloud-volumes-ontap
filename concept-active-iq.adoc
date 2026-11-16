@@ -38,13 +38,13 @@ There's no cost to use this service through the Console.
 
 The Digital Advisor user interface is completely integrated in the Console.
 
-From the left panel, click the *Health > Digital Advisor*.
+From the left panel, select *Health > Digital Advisor*.
 
 * If you have already registered an existing NSS account in the Console, the Digital Advisor UI appears just like you would see it in a standalone implementation at https://activeiq.netapp.com/.
 +
-image:screenshot_aiq_digital_advisor.png[A screenshot of the Digital Advisor user interface in the Console.]
+image:screenshot_aiq_digital_advisor.png[Digital Advisor dashboard in the NetApp Console showing wellness, inventory, planning, and upgrade summaries]
 
-* If you haven't registered an NSS account in the Console, register an NSS account now and then the Digital Advisor UI appears. Refer to https://docs.netapp.com/us-en/bluexp-setup-admin/task-adding-nss-accounts.html[Manage NSS credentials associated with an organization or account] for the instructions.
+* If you haven't registered an NSS account in the Console, register an NSS account now and then the Digital Advisor UI appears. Refer to https://docs.netapp.com/us-en/console-setup-admin/task-adding-nss-accounts.html[Manage NSS credentials associated with an organization or account] for the instructions.
 
 NOTE: As of December 3, 2021, NetApp has switched to a new methodology of registering credentials for NSS accounts. For more information, refer to https://kb.netapp.com/Advice_and_Troubleshooting/Miscellaneous/FAQs_for_NetApp_adoption_of_MS_Azure_AD_B2C_for_login[this FAQ]. If your NSS account uses the old set of credentials you will need to update the account to the new credentials.
 
