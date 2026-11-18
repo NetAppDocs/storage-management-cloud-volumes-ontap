@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar
 permalink: reference-limitations-gcp.html
-keywords: limitations, google cloud platform, gcp, psc, private service connect, assured workloads, data boundary, eu data boundary
+keywords: limitations, google cloud platform, gcp, psc, private service connect
 summary: Known limitations identify platforms, devices, or functions that are not supported by this release of the product, or that do not interoperate correctly with it. Review these limitations carefully.
 ---
 
@@ -26,7 +26,3 @@ Cloud Volumes ONTAP can't operate properly if packet mirroring is enabled.
 If you leverage https://cloud.google.com/vpc/docs/private-service-connect[Google Private Service Connect^] within the VPC that you are deploying Cloud Volumes ONTAP into, you will need to implement DNS records that forward traffic to the required https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-google.html[API Endpoints^].
 
 Tiering data from Cloud Volumes ONTAP into a Google Cloud Storage bucket is not currently supported with Private Service Connect.
-
-== Google Cloud Data Boundary limitations
-
-Cloud Volumes ONTAP supports only the EU Data Boundary control package for https://cloud.google.com/assured-workloads/docs/overview[Assured Workloads^]. Deployment in projects that use other control packages isn't supported. For more information, refer to link:task-planning-your-config-gcp.html#check-support-for-google-cloud-data-boundaries[Check support for Google Cloud Data Boundaries].

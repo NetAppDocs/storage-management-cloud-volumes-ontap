@@ -26,16 +26,19 @@ Several licensing options are available for Cloud Volumes ONTAP. Each option ena
 
 Cloud Volumes ONTAP is supported in most Google Cloud regions. https://www.netapp.com/cloud-volumes-ontap/supported-regions/[View the full list of supported regions^].
 
-== Check support for Google Cloud Data Boundaries
+== Support for Google Cloud Data Boundaries
 
-If your organization uses Google Cloud Data Boundaries to meet data residency requirements, you can deploy Cloud Volumes ONTAP in a project that is in an Assured Workloads folder. Cloud Volumes ONTAP supports only the EU Data Boundary control package. Other control packages aren't supported.
-
-Deploy in a region that your control package permits. Data remains in your project and the region that you select unless you configure cross-region replication. You keep custody of your encryption keys when you use Google Cloud KMS customer-managed keys or an external key manager through KMIP.
+If your organization has regulatory requirements that govern data residency and access guardrails, you can deploy Cloud Volumes ONTAP in a Google Cloud project governed by an Assured Workloads control package. With an Assured Workloads control package, data remains in your project and the region that you select (unless you configure cross-region replication). You keep custody of your encryption keys when you use Google Cloud KMS customer-managed keys or an external key manager through KMIP.
 
 Support for Google Cloud Data Boundaries doesn't add a Cloud Volumes ONTAP license or feature charge. Your Cloud Volumes ONTAP license and Google Cloud infrastructure charges continue to apply. Google manages Assured Workloads licensing and support terms separately.
 
-* https://cloud.google.com/assured-workloads/docs/overview[Learn more about Assured Workloads^]
-* link:task-setting-up-gcp-encryption.html[Use customer-managed encryption keys with Cloud Volumes ONTAP]
+Currently, Cloud Volumes ONTAP only supports the link:task-planning-your-config-gcp.html#google-cloud-data-boundaries-support[EU Data Boundary].
+
+=== Configure the Assured Workloads folder
+
+To configure a Data Boundary with your Cloud Volumes ONTAP deployment for Google Cloud, create an Assured Workloads folder. The Google Cloud project within that folder should belong to a region permitted by the control package. For more information, see link:https://docs.cloud.google.com/assured-workloads/docs/create-folder[Create a new Assured Workloads folder^].
+
+Google Cloud enforces the package's controls, such as permitted regions and services, on the projects in that folder. Network, encryption key, and access configuration should remain in the boundary of the permitted regions. 
 
 == Choose a supported machine type
 
