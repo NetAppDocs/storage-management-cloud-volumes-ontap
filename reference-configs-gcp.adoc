@@ -427,7 +427,7 @@ For Google Cloud region support, see https://www.netapp.com/cloud-volumes-ontap/
 
 Cloud Volumes ONTAP supports Google Cloud Data Boundaries with link:https://docs.cloud.google.com/assured-workloads/docs/control-packages[Assured Workloads^]. Currently, Cloud Volumes ONTAP only supports the link:https://docs.cloud.google.com/assured-workloads/docs/control-packages/eu-data-boundary[EU Data Boundary^].
 
-If you're using data boundaries, ensure your deployment meets the regional and link:task-planning-your-config-gcp.html#support-for-google-cloud-data-boundaries[other requirements for Google Cloud Data Boundaries.]
+If you're using data boundaries, ensure your deployment meets the regional and link:task-planning-your-config-gcp.html#support-for-google-cloud-data-boundaries[other requirements for Google Cloud Data Boundaries].
 
 //BLUEXPDOC-322
 

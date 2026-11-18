@@ -7,4 +7,4 @@ Cloud Volumes ONTAP currently supports the EU Data Boundary control package.
 Support for Google Cloud Data Boundaries doesn't add a Cloud Volumes ONTAP license or feature charge. Your Cloud Volumes ONTAP license and Google Cloud infrastructure charges continue to apply. Google manages Assured Workloads licensing and support terms separately.
 
 
-* https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-planning-your-config-gcp.html#check-support-for-google-cloud-data-boundaries[Check support for Google Cloud Data Boundaries^]
+* https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-planning-your-config-gcp.html#support-for-google-cloud-data-boundaries[Support for Google Cloud Data Boundaries^]
