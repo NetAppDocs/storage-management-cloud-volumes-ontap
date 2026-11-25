@@ -36,6 +36,7 @@ You should have prepared by choosing a configuration and by obtaining Google Clo
 +
 link:task-set-up-licensing-google.html[Learn how to set up licensing].
 
+[[APIs]]
 * Google Cloud APIs should be https://cloud.google.com/apis/docs/getting-started#enabling_apis[enabled in your project^]:
 +
 ** Cloud Deployment Manager V2 API
@@ -44,7 +45,8 @@ link:task-set-up-licensing-google.html[Learn how to set up licensing].
 ** Compute Engine API
 ** Identity and Access Management (IAM) API
 
-* If you deploy in a project that is in an Assured Workloads folder, confirm that your control package supports Cloud Volumes ONTAP and permits your region. For details, refer to link:task-planning-your-config-gcp.html#support-for-google-cloud-data-boundaries[Support for Google Cloud Data Boundaries].
+[IMPORTANT]
+If you use Google Cloud data boundary to meet data residency requirements, there are additional regional, API, configuration, and service account requirements. For more information, refer to link:task-data-boundary-gcp.html[Configure Cloud Volumes ONTAP with Google Cloud data boundary].
 
 == Launch a single-node system in Google Cloud
 

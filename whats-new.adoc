@@ -22,6 +22,15 @@ The enhancements described on this page are specific to managing Cloud Volumes O
 == 09 November 2026
 include::_whatsnew/gcp-data-boundary.adoc[]
 
+== 24 November 2026
+include::_whatsnew/2026-11-24.adoc[]
+
+== 18 November 2026
+include::_whatsnew/2026-11-18.adoc[]
+
+== 17 November 2026
+include::_whatsnew/2026-11-17.adoc[]
+
 == 02 November 2026
 include::_whatsnew/2026-11-02.adoc[]
 

@@ -1,10 +1,12 @@
-=== Support for Google Cloud Data Boundaries
+=== Support for Google Cloud data boundary
 
 You can now deploy Cloud Volumes ONTAP in Google Cloud projects that are governed by an Assured Workloads control package. Cloud Volumes ONTAP workloads then operate within the same data residency and access controls that your organization applies to its other Google Cloud workloads.
 
-Cloud Volumes ONTAP currently supports the EU Data Boundary control package.
+Cloud Volumes ONTAP currently supports the EU data boundary control package.
 
-Support for Google Cloud Data Boundaries doesn't add a Cloud Volumes ONTAP license or feature charge. Your Cloud Volumes ONTAP license and Google Cloud infrastructure charges continue to apply. Google manages Assured Workloads licensing and support terms separately.
+Support for Google Cloud data boundaries doesn't add a Cloud Volumes ONTAP license or feature charge. Your Cloud Volumes ONTAP license and Google Cloud infrastructure charges continue to apply. Google manages Assured Workloads licensing and support terms separately.
 
 
-* https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-planning-your-config-gcp.html#support-for-google-cloud-data-boundaries[Support for Google Cloud Data Boundaries^]
+For more information, refer to link:task-data-boundary-gcp.html[Configure Cloud Volumes ONTAP with a Google Cloud data boundary^].
+
+// * https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-data-boundary-gcp.html[Configure Cloud Volumes ONTAP with a Google Cloud data boundary^].
