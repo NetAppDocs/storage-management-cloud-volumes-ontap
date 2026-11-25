@@ -30,8 +30,7 @@ To review required service account permissions, see link:https://docs.netapp.com
 
 == Deployment requirements
 
-* If you're using FabricPool, create the Cloud Storage bucket in the same EU region as the policy.
-* If you're using CMEK, provision the Cloud KMS ring in a supported region for the data boundary and grant the Cloud Volumes ONTAP service account access. 
+* If you're using customer-managed encryption keys, provision the Cloud KMS ring in a supported region for the data boundary and grant the Cloud Volumes ONTAP service account access. For more information, refer to link:task-setting-up-gcp-encryption.html[Use customer-managed encryption keys with Cloud Volumes ONTAP].
 
 == Configure the Assured Workloads folder
 

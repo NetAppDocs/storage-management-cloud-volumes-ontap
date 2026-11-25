@@ -26,6 +26,9 @@ Several licensing options are available for Cloud Volumes ONTAP. Each option ena
 
 Cloud Volumes ONTAP is supported in most Google Cloud regions. https://www.netapp.com/cloud-volumes-ontap/supported-regions/[View the full list of supported regions^].
 
+[NOTE]
+If you're using a Google Cloud data boundary, additional regional limitations apply. For more information, see link:task-data-boundary-gcp.html[Configure Cloud Volumes ONTAP with a Google Cloud data boundary].
+
 == Choose a supported machine type
 
 Cloud Volumes ONTAP supports several machine types, depending on the license type that you choose.
