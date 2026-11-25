@@ -19,11 +19,11 @@ Support for Google Cloud data boundaries doesn't add a Cloud Volumes ONTAP licen
 
 == Supported control packages
 
-Currently, Cloud Volumes ONTAP supports the link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/eu-data-boundary[EU Data Doundary control package^].
+Currently, Cloud Volumes ONTAP supports the link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/eu-data-boundary[EU Data Boundary control package^].
 
 == Permissions
 
-* Remove the Deployment Manager API; if this is your initial deployment, don't enable it. 
+* Disable the Deployment Manager API; if this is your initial deployment, don't enable it. 
 * Remove any Deployment Manager IAM permissions in link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts[the service account^].
 +
 [TIP]
@@ -42,4 +42,4 @@ Google Cloud enforces the package's controls, such as permitted regions and serv
 * link:task-planning-your-config-gcp.html[Plan your Cloud Volumes ONTAP configuration in Google Cloud]
 * link:task-deploying-gcp.html[Launch Cloud Volumes ONTAP in Google Cloud]
 * link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts[Manage access to service accounts in Google Cloud^]
-* link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html[Google Cloud permissions^]. 
+* link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html[Google Cloud permissions^]
