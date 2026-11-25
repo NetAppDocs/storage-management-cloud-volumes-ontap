@@ -4,7 +4,6 @@ permalink: task-data-boundary-gcp.html
 keywords: regulatory requirements, assured workloads, data boundary, eu data boundary, data residency requirements, deployment manager permissions
 summary: "To meet data residency and access guardrail requirements, deploy Cloud Volumes ONTAP in a Google Cloud project governed by an Assured Workloads control package."
 ---
-
 = Configure Cloud Volumes ONTAP with a Google Cloud data boundary
 :hardbreaks:
 :nofooter:
@@ -13,21 +12,26 @@ summary: "To meet data residency and access guardrail requirements, deploy Cloud
 :imagesdir: ./media/
 
 [.lead]
-If your organization has regulatory requirements that govern data residency and access guardrails, you can deploy Cloud Volumes ONTAP in a Google Cloud project governed by an Assured Workloads control package. With an Assured Workloads control package, data remains in your project and the region that you select (unless you configure cross-region replication). You keep custody of your encryption keys when you use Google Cloud KMS customer-managed keys or an external key manager through KMIP.
+If your organization has regulatory requirements that govern data residency and access guardrails, you can deploy Cloud Volumes ONTAP in a Google Cloud project governed by an Assured Workloads control package. With an Assured Workloads control package, data remains in your project and the region that you select (unless you configure cross-region replication). Cloud Volumes ONTAP will deploy nodes, disks, and tiering buckets only in regions Assured Workloads organization policies enforce.
 
-Support for Google Cloud data boundaries doesn't add a Cloud Volumes ONTAP license or feature charge. Your Cloud Volumes ONTAP license and Google Cloud infrastructure charges continue to apply. Google manages Assured Workloads licensing and support terms separately.
+Support for Google Cloud data boundaries doesn't add a Cloud Volumes ONTAP license or feature charge. Your Cloud Volumes ONTAP license and Google Cloud infrastructure charges continue to apply. Google manages Assured Workloads licensing and support terms separately. You keep custody of your encryption keys when you use Google Cloud KMS customer-managed keys or an external key manager through KMIP.
 
 == Supported control packages
 
-Currently, Cloud Volumes ONTAP supports the link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/eu-data-boundary[EU Data Boundary control package^].
+Currently, Cloud Volumes ONTAP supports the link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/eu-data-boundary[EU Data Boundary control package^]. Ensure your deployment aligns with the regions in the EU Boundary control package. 
 
 == Permissions
 
-* Disable the Deployment Manager API; if this is your initial deployment, don't enable it. 
+* Disable the Deployment Manager API.
 * Remove any Deployment Manager IAM permissions in link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts[the service account^].
 +
 [TIP]
 To review required service account permissions, see link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html[Google Cloud permissions^]. 
+
+== Deployment requirements
+
+* If you're using FabricPool, create the Cloud Storage bucket in the same EU region as the policy.
+* If you're using CMEK, provision the Cloud KMS ring in a supported region for the data boundary and grant the Cloud Volumes ONTAP service account access. 
 
 == Configure the Assured Workloads folder
 
