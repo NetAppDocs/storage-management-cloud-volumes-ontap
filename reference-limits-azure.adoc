@@ -88,7 +88,7 @@ The limits do not include the root disk, core disk, and VNVRAM.
 
 * HA systems which use page blobs have a maximum of 8 TiB per page blob. The number of supported disks varies by VM size.
 
-* The 896 TiB disk-based limit that's listed for single-node systems with certain VM sizes is the _tested_ limit.
+* The 896 TiB disk-based limit that's listed for single-node and HA systems with certain VM sizes is the _tested_ limit.
 
 === Limits for different deployment modes of capacity-based licensing
 The following disk limits apply to Cloud Volumes ONTAP systems using a capacity-based licensing package. https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-licensing.html[Learn about Cloud Volumes ONTAP licensing options^]. 
@@ -114,6 +114,7 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 | E32s_v3 | 29 | 896 TiB 
 | E48s_v3 | 29 | 896 TiB 
 | E64is_v3 | 29 | 896 TiB 
+
 | E4ds_v4 | 5 | 160 TiB 
 | E8ds_v4 | 13 | 416 TiB 
 | E32ds_v4 | 29 | 896 TiB 
@@ -125,6 +126,20 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 | E32ds_v5 | 29 | 896 TiB 
 | E48ds_v5 | 29 | 896 TiB
 | E64ds_v5 | 29 | 896 TiB 
+|## From here## ||
+| E8bds_v5 | 13 | 352 TiB
+| E16bds_v5 | 28 | 896 TiB
+| E32bds_v5 | 28 | 896 TiB
+| E48bds_v5 | 28 | 896 TiB
+| E64bds_v5 | 28 | 896 TiB
+
+| E104ids_v5 | 61 | 896 TiB
+| E4ds_v6 | 9 | 288 TiB
+| E20ds_v6 | 45 | 896 TiB
+| E32ds_v6 | 61 | 896 TiB
+| E48ds_v6 | 61 | 896 TiB
+| E64ds_v6 | 61 | 896 TiB
+|## To here## ||
 | L8s_v3 | 12 | 384 TiB 
 | L16s_v3 | 28 | 896 TiB 
 | L32s_v3 | 28 | 896 TiB 
@@ -168,11 +183,28 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 | E32ds_v4 | 28 | 896 TiB 
 | E48ds_v4 | 28 | 896 TiB 
 | E80ids_v4 | 28 | 896 TiB 
+|## From here## ||
+| E8bds_v5 | 13 | 352 TiB
+| E16bds_v5 | 28 | 896 TiB
+| E32bds_v5 | 28 | 896 TiB
+| E48bds_v5 | 28 | 896 TiB
+| E64bds_v5 | 28 | 896 TiB
+|## to here## ||
 | E8ds_v5 | 12 | 384 TiB 
 | E20ds_v5 | 28 | 896 TiB 
 | E32ds_v5 | 28 | 896 TiB 
 | E48ds_v5 | 28 | 896 TiB
 | E64ds_v5 | 28 | 896 TiB 
+|## From here## ||
+
+| E104ids_v5 | 61 | 896 TiB
+| E4ds_v6 | 9 | 288 TiB
+| E20ds_v6 | 45 | 896 TiB
+| E32ds_v6 | 61 | 896 TiB
+| E48ds_v6 | 61 | 896 TiB
+| E64ds_v6 | 61 | 896 TiB
+
+|## to here## ||
 | L16s_v3 | 28 | 896 TiB 
 | L32s_v3 | 28 | 896 TiB 
 | L48s_v3 | 28 | 896 TiB 
@@ -188,6 +220,11 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 | Max system capacity with disks alone
 
 
+| E8bds_v5 | 13 | 352 TiB
+| E16bds_v5 | 28 | 896 TiB
+| E32bds_v5 | 28 | 896 TiB
+| E48bds_v5 | 28 | 896 TiB
+| E64bds_v5 | 28 | 896 TiB
 | E8ds_v4 | 12 | 384 TiB 
 | E32ds_v4 | 28 | 896 TiB 
 | E48ds_v4 | 28 | 896 TiB 
@@ -197,6 +234,13 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 | E32ds_v5 | 28 | 896 TiB 
 | E48ds_v5 | 28 | 896 TiB
 | E64ds_v5 | 28 | 896 TiB 
+| E104ids_v5 | 61 | 896 TiB
+| E4ds_v6 | 9 | 288 TiB
+| E20ds_v6 | 45 | 896 TiB
+| E32ds_v6 | 61 | 896 TiB
+| E48ds_v6 | 61 | 896 TiB
+| E64ds_v6 | 61 | 896 TiB
+
 | L16s_v3 | 28 | 896 TiB 
 | L32s_v3 | 28 | 896 TiB 
 | L48s_v3 | 28 | 896 TiB 
