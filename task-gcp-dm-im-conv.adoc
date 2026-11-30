@@ -440,6 +440,8 @@ dmconvert \
 +
 . Wait until the rollback is complete.
 
+// bluexpdoc-1547 - if you undergo this process, what additional changes are required in the conversion. 
+
 
 .Related links
 
