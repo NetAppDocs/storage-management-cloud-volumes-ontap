@@ -424,7 +424,7 @@ Check this table to understand the VM variant and the number of LSSDs supported 
 For Google Cloud region support, see https://www.netapp.com/cloud-volumes-ontap/supported-regions/[Cloud Volumes Global Regions^].
 
 [NOTE]
-If you're using a Google Cloud data boundary to meet data residency requirements, additional regional limitations apply. For more information, see link:task-data-boundary-gcp.html[Configure Cloud Volumes ONTAP with a Google Cloud data boundary].
+If you're using a data boundary to meet data residency requirements, additional regional limitations apply. For more information, see link:task-data-boundary-gcp.html[Configure Cloud Volumes ONTAP with a Google Cloud Data Boundary].
 
 == More information
 

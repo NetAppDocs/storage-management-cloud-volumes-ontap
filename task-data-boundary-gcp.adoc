@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar
 permalink: task-data-boundary-gcp.html
-keywords: regulatory requirements, assured workloads, data boundary, eu data boundary, data residency requirements, deployment manager permissions
+keywords: regulatory requirements, assured workloads, data boundary, eu data boundary, data residency requirements, deployment manager permissions, data sovereignty
 summary: "To meet data residency and access guardrail requirements, deploy Cloud Volumes ONTAP in a Google Cloud project governed by an Assured Workloads control package."
 ---
-= Configure Cloud Volumes ONTAP with a Google Cloud data boundary
+= Configure Cloud Volumes ONTAP with a Google Cloud Data Boundary
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -30,7 +30,7 @@ To review required service account permissions, see link:https://docs.netapp.com
 
 == Deployment requirements
 
-* If you're using customer-managed encryption keys, provision the Cloud KMS ring in a supported region for the data boundary and grant the Cloud Volumes ONTAP service account access. For more information, refer to link:task-setting-up-gcp-encryption.html[Use customer-managed encryption keys with Cloud Volumes ONTAP].
+If you're using customer-managed encryption keys, provision the Cloud KMS ring in a supported region for the data boundary and grant the Cloud Volumes ONTAP service account access. For more information, refer to link:task-setting-up-gcp-encryption.html[Use customer-managed encryption keys with Cloud Volumes ONTAP].
 
 == Configure the Assured Workloads folder
 
@@ -38,7 +38,7 @@ To configure a data boundary with your Cloud Volumes ONTAP deployment for Google
 
 Google Cloud enforces the package's controls, such as permitted regions and services, on the projects in that folder. Network, encryption key, and access configuration should remain within the boundary and the permitted regions.
 
-== More information
+.Related information
 
 * link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries[Google Cloud data boundaries]
 * link:https://docs.cloud.google.com/assured-workloads/docs/create-folder[Create a new Assured Workloads folder^]
