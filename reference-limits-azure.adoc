@@ -160,7 +160,7 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 |===
 | VM size
 | Maximum number of data disks supported for an HA pair
-| Max system capacity with disks alone
+| Maximum system capacity with disks alone
 
 
 | E8ds_v4 | 12 | 384 TiB 
@@ -199,7 +199,7 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 |===
 | VM size
 | Maximum number of data disks supported for an HA pair
-| Max system capacity with disks alone
+| Maximum system capacity with disks alone
 
 
 | E8bds_v5 | 13 | 352 TiB
@@ -233,7 +233,7 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 |===
 | VM size
 | Maximum number of data disks supported for an HA pair
-| Max system capacity with disks alone
+| Maximum system capacity with disks alone
 
 
 | DS4_v2 | 29 | 232 TiB 
@@ -270,7 +270,7 @@ Single node has two node-based licensing options: PAYGO Premium and BYOL.
 |===
 | VM size
 | Maximum number of data disks supported per node
-| Maximum system capacity with only disks
+| Maximum system capacity with disks alone
 | Maximum system capacity with disks and data tiering
 
 | DS5_v2 | 61 | 368 TiB | 368 TiB
@@ -359,9 +359,9 @@ HA pairs have two configuration types: page blob and multiple availability zone.
 [cols="14,20,31,33",width=68%,options="header"]
 |===
 | VM size
-| Max data disks for an HA pair
-| Max system capacity with disks alone
-| Max system capacity with disks and data tiering
+| Maximum number of data disks supported for an HA pair
+| Maximum system capacity with disks alone
+| Maximum system capacity with disks and data tiering
 
 | E32ds_v4 | 28 | 368 TiB | 368 TiB
 | E48ds_v4 | 28 | 368 TiB | 368 TiB
@@ -379,9 +379,9 @@ HA pairs have two configuration types: page blob and multiple availability zone.
 [cols="10,18,18,18,18,18",width=100%,options="header"]
 |===
 | VM size
-| Max data disks for an HA pair
-2+| Max system capacity with one license
-2+| Max system capacity with multiple licenses
+| Maximum number of data disks supported for an HA pair
+2+| Maximum system capacity with one license
+2+| Maximum system capacity with multiple licenses
 
 2+| | *Disks alone* | *Disks + data tiering* | *Disks alone* | *Disks + data tiering*
 
@@ -405,9 +405,9 @@ HA pairs have two configuration types: page blob and multiple availability zone.
 [cols="10,18,18,18,18,18",width=100%,options="header"]
 |===
 | VM size
-| Max data disks for an HA pair
-2+| Max system capacity with one license
-2+| Max system capacity with multiple licenses
+| Maximum number of data disks supported for an HA pair
+2+| Maximum system capacity with one license
+2+| Maximum system capacity with multiple licenses
 
 2+| | *Disks alone* | *Disks + data tiering* | *Disks alone* | *Disks + data tiering*
 
