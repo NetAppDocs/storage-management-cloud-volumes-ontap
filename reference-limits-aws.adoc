@@ -109,8 +109,8 @@ For maximum system capacity and data tiering capacity limits for single node and
 [cols="18,18,32,width=100%,options="header"]
 |===
 | Instance
-| Max disks per node
-| Max system capacity with disks alone
+| Maximum number of supported disks per node
+| Maximum system capacity with disks alone
 
 | c5, m5, and r5 instances | 21 | 336 TiB 
 a|
@@ -126,8 +126,8 @@ a|
 [cols="18,18,32,width=100%,options="header"]
 |===
 | Instance
-| Max disks per node
-| Max system capacity with disks alone
+| Maximum number of supported disks per node
+| Maximum system capacity with disks alone
 
 | c5, m5, and r5 instances | 18 | 288 TiB 
 a| 
@@ -151,9 +151,9 @@ AWS Secret Cloud and Top Secret Cloud regions support purchases of multiple node
 [cols="18,18,32,32",width=100%,options="header"]
 |===
 | Instance
-| Max disks per node
-| Max system capacity with disks alone
-| Max system capacity with disks and data tiering
+| Maximum number of supported disks per node
+| Maximum system capacity with disks alone
+| Maximum system capacity with disks and data tiering
 
 | c5, m5, and r5 instances | 21 ^1^ | 336 TiB | 368 TiB
 a|
@@ -170,9 +170,9 @@ a|
 [cols="18,18,16,16,16,16",width=100%,options="header"]
 |===
 | Instance
-| Max disks per node
-2+| Max system capacity with one license
-2+| Max system capacity with multiple licenses
+| Maximum number of supported disks per node
+2+| Maximum system capacity with one license
+2+| Maximum system capacity with multiple licenses
 
 2+| | *Disks alone* | *Disks + data tiering* | *Disks alone* | *Disks + data tiering*
 | c5, m5, and r5 instances | 21 ^1^ | 336 TiB | 368 TiB | 336 TiB | 2 PiB
@@ -190,9 +190,9 @@ a|
 [cols="18,18,32,32",width=100%,options="header"]
 |===
 | Instance
-| Max disks per node
-| Max system capacity with disks alone
-| Max system capacity with disks and data tiering
+| Maximum number of supported disks per node
+| Maximum system capacity with disks alone
+| Maximum system capacity with disks and data tiering
 
 | c5, m5, and r5 instances | 18 ^1^ | 288 TiB | 368 TiB
 a|
@@ -209,9 +209,9 @@ a|
 [cols="18,18,16,16,16,16",width=100%,options="header"]
 |===
 | Instance
-| Max disks per node
-2+| Max system capacity with one license
-2+| Max system capacity with multiple licenses
+| Maximum number of supported disks per node
+2+| Maximum system capacity with one license
+2+| Maximum system capacity with multiple licenses
 
 2+| | *Disks alone* | *Disks + data tiering* | *Disks alone* | *Disks + data tiering*
 
@@ -271,10 +271,10 @@ The instances listed below are for the c5, m5, and r5 instance families.
 |===
 | Configuration
 | Instance type
-| Max private IPs per interface
-| IPs remaining after deployment ^1^
-| Max storage VMs without a mgmt LIF ^2,3^
-| Max storage VMs with a mgmt LIF ^2,3^
+| Maximum number of private IPs per interface
+| Number of IPs remaining after deployment ^1^
+| Maximum number of storage VMs without a mgmt LIF ^2,3^
+| Maximum number of storage VMs with a mgmt LIF ^2,3^
 
 .9+| *Single node*
 | *.xlarge | 15 | 9 | 10 | 5
