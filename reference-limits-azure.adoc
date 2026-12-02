@@ -123,7 +123,7 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 | E48ds_v4 | 29 | 896 TiB 
 | E80ids_v4 | 61 | 896 TiB 
 
-| E8bds_v5 | 13 | 352 TiB
+| E8bds_v5 | 13 | 416 TiB
 | E16bds_v5 | 28 | 896 TiB
 | E32bds_v5 | 28 | 896 TiB
 | E48bds_v5 | 28 | 896 TiB
@@ -168,7 +168,7 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 | E48ds_v4 | 28 | 896 TiB 
 | E80ids_v4 | 28 | 896 TiB 
 
-| E8bds_v5 | 13 | 352 TiB
+| E8bds_v5 | 12 | 384 TiB
 | E16bds_v5 | 28 | 896 TiB
 | E32bds_v5 | 28 | 896 TiB
 | E48bds_v5 | 28 | 896 TiB
@@ -202,7 +202,7 @@ For maximum system capacity and data tiering capacity limits for single node, HA
 | Maximum system capacity with disks alone
 
 
-| E8bds_v5 | 13 | 352 TiB
+| E8bds_v5 | 12 | 384 TiB
 | E16bds_v5 | 28 | 896 TiB
 | E32bds_v5 | 28 | 896 TiB
 | E48bds_v5 | 28 | 896 TiB
@@ -339,7 +339,7 @@ HA pairs have two configuration types: page blob and multiple availability zone.
 |===
 | VM size
 | Maximum number of data disks supported for an HA pair
-| Maximum system capacity with only disks
+| Maximum system capacity with disks alone
 | Maximum system capacity with disks and data tiering
 
 | DS5_v2 | 61 | 368 TiB | 368 TiB
@@ -508,3 +508,4 @@ Storage VMs for disaster recovery (DR) do not need an add-on license, but they c
 | *Portsets* |	Maximum per node |	256
 
 |===
+//BLUEXPDOC-88 GH CVO RN issue# 103
