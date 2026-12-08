@@ -12,28 +12,30 @@ summary: "Enable the VMOrchestratorZonalMultiFD feature in Azure to deploy Cloud
 :imagesdir: ./media/
 
 [.lead]
-To deploy Cloud Volumes ONTAP VM instances in locally redundant storage (LRS) single availability zones (AZ) in Azure, activate the Microsoft `Microsoft.Compute/VMOrchestratorZonalMultiFD` feature for your subscriptions. In high-availability (HA) mode, this feature lets you deploy nodes in separate fault domains in the same availability zone.
+To deploy Cloud Volumes ONTAP VM instances in locally redundant storage (LRS) single availability zones (AZ) in Azure, activate the `Microsoft.Compute/VMOrchestratorZonalMultiFD` feature for your subscriptions. In high-availability (HA) mode, this feature lets you deploy nodes in separate fault domains in the same availability zone.
 
 Unless you activate this feature, zonal deployment doesn't occur, and the previous LRS non-zonal deployment becomes effective.
 
 For information about VM deployment in a single availability zone, refer to link:concept-ha-azure.html[High-availability pairs in Azure].
 
-Perform these steps as a user with "Owner" privileges:
+[NOTE]
+Perform this task as a user with "Owner" privileges.
 
 .Steps
 
-. Access Azure Cloud Shell from the Azure portal. For information, refer to the https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/[Microsoft Azure documentation: Get started with Azure Cloud Shell^].
-. Register for the `Microsoft.Compute/VMOrchestratorZonalMultiFD` feature by running this command:
+. Access Azure Cloud Shell from the Azure portal. For detailed instructions, refer to the https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/[Microsoft Azure documentation: Get started with Azure Cloud Shell^].
+. Register for the `Microsoft.Compute/VMOrchestratorZonalMultiFD` feature by setting the account scope then registering the feature:
 +
-====
+[source,cli]
+----
 az account set -s _<Azure_subscription_name_or_ID>_
 az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
-====
+----
 +
-. Verify the registration status by running this command, which returns output similar to this sample:
+. Verify the registration status with the command `az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute`. If the registration was successful, the output will be similar to this sample: 
 +
-====
-az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
+[source,cli]
+----
 {
   "id": "/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD",
   "name": "Microsoft.Compute/VMOrchestratorZonalMultiFD",
@@ -42,5 +44,4 @@ az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
   },
   "type": "Microsoft.Features/providers/features"
 }
-====
-
+----
