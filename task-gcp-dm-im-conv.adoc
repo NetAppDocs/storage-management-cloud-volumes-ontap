@@ -197,6 +197,7 @@ includedPermissions:
 - compute.instanceGroups.get
 - compute.instances.get
 - compute.regionBackendServices.get
+- compute.resourcePolicies.get
 - config.deployments.create
 - config.deployments.get
 - config.deployments.getLock
@@ -227,7 +228,7 @@ If you are running the tool in private mode or in a protected environment, also 
 .Include additional permissions for cross-project deployments (Console agent in one project, Cloud Volumes ONTAP in another)
 [%collapsible]
 ====
-In a cross-project deployment, you create the previous YAML file for the project of the Console agent. You need to create a second YAML file with the following permissions for the project where the Cloud Volumes ONTAP resources reside:
+In a cross-project deployment, create the previous YAML file for the project of the Console agent. You need to create a second YAML file with the following permissions for the project where the Cloud Volumes ONTAP resources reside:
 
 [source,cli]
 ----
@@ -242,6 +243,7 @@ includedPermissions:
 - compute.instanceGroups.get
 - compute.instances.get
 - compute.regionBackendServices.get
+- compute.resourcePolicies.get
 - deploymentmanager.deployments.get
 - deploymentmanager.deployments.list
 - deploymentmanager.manifests.get
