@@ -311,10 +311,11 @@ project=PROJECT_ID
 . Extract the downloaded file: `unzip <downloaded file name>`
 
 [NOTE]
+====
 For a private-mode deployment or a protected environment such as a VPC Service Controls perimeter, add `cloudbuild.workerpools.get` to the service account that runs the tool. These deployments use a private worker pool, and that permission allows the tool to read the pool. 
-+
-Also enable the Cloud Build API, complete the worker pool and network setup described in Infrastructure Manager configuration in private mode or protected environments, and pass `--worker-pool` when you run the tool. Allow the domains listed here, including `cloudbuild.googleapis.com`, through the perimeter.
 
+Also enable the Cloud Build API, complete the worker pool and network setup described in Infrastructure Manager configuration in private mode or protected environments, and pass `--worker-pool` when you run the tool. Allow the domains listed here, including `cloudbuild.googleapis.com`, through the perimeter.
+====
 
 
 [role="tabbed-block"]
