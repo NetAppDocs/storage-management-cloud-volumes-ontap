@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: reference-configs-azure.html
 keywords: vm, explore, standard, premium, byol, capacity, maximum, virtual machine, Cloud Volumes ONTAP, supported, configurations, disks, sizes
-summary: Several Cloud Volumes ONTAP configurations are supported in Azure.
+summary: "Review supported Cloud Volumes ONTAP configurations in Azure, including disk types, VM types by license, disk sizes, and regions."
 ---
 
 = Supported configurations for Cloud Volumes ONTAP in Azure
@@ -13,14 +13,14 @@ summary: Several Cloud Volumes ONTAP configurations are supported in Azure.
 :imagesdir: ./media/
 
 [.lead]
-Several Cloud Volumes ONTAP configurations are supported in Azure.
+Cloud Volumes ONTAP supports multiple storage, virtual machine, and licensing configurations in Azure for single-node systems and HA pairs. Review the supported disk types, VM types, disk sizes, and regions to plan your Azure deployment.
 
 
 == Supported disk types 
-In addition to the storage for user data, the NetApp also purchases cloud storage for system data in Azure.
+In addition to the storage for user data, NetApp also purchases cloud storage for system data in Azure.
 
 [[azure-single-node]]
-=== Internal disks for system data Azure (single node)
+=== Internal disks for system data in Azure (single node)
 
 The following internal disks are used for system data in Azure:
 
@@ -40,7 +40,7 @@ If the virtual machine that you chose for Cloud Volumes ONTAP supports Ultra SSD
 If the virtual machine that you chose for Cloud Volumes ONTAP supports Premium SSD v2 Managed Disk as data disks, the system uses a 32 GiB Premium SSD v2 Managed Disk for NVRAM, and another one as the root disk.
 
 [[azure-ha-pair]]
-=== Internal disks for system data Azure HA pair
+=== Internal disks for system data in Azure (HA pair)
 
 .HA pairs with page blob
 * Two 10 GiB Premium SSD disks for the boot volume (one per node)
@@ -73,7 +73,7 @@ NOTE: Snapshots are created automatically upon reboot.
 
 If your virtual machine supports Premium SSD v2 Managed Disks as data disks, it uses 32 GiB Premium SSD v2 Managed Disks for NVRAM and 512 GiB Premium SSD v2 Shared Managed disks for the root volume.
 
-You can deploy HA pairs in a single single availability zone and use Premium SSD v2 Managed Disks when the following conditions are fulfilled:
+You can deploy HA pairs in a single availability zone and use Premium SSD v2 Managed Disks when you meet these conditions:
 
 * The version of Cloud Volumes ONTAP is 9.15.1 or later.
 * The selected region and zone support Premium SSD v2 Managed Disks. For information about the supported regions, refer to  https://azure.microsoft.com/en-us/explore/global-infrastructure/products-by-region/[Microsoft Azure website: Products available by region^].
@@ -81,7 +81,7 @@ You can deploy HA pairs in a single single availability zone and use Premium SSD
 
 === Azure storage for user data
 
-In Azure, an aggregate can contain up to 12 disks that are all the same size. The disk type and maximum disk size depends on whether you use a single-node system or an HA pair:
+In Azure, an aggregate can contain up to 12 disks that are all the same size. The disk type and maximum disk size depend on whether you use a single-node system or an HA pair:
 
 Single-node systems::
 Single-node systems can use these types of Azure Managed Disks:
@@ -96,10 +96,10 @@ Single-node systems can use these types of Azure Managed Disks:
 +
 Each managed disk type has a maximum disk size of 32 TiB.
 +
-You can pair a managed disk with Azure Blob storage to link:concept-data-tiering.html[low-cost object storage].
+You can pair a managed disk with Azure Blob storage for link:concept-data-tiering.html[low-cost object storage].
 
 HA pairs::
-HA pairs use two types of disks which provide high performance for I/O-intensive workloads at a higher cost:
+HA pairs use two types of disks that provide high performance for I/O-intensive workloads at a higher cost:
 
 * _Premium page blobs_ with a maximum disk size of 8 TiB
 * _Managed disks_ with a maximum disk size of 32 TiB
@@ -113,7 +113,7 @@ Upgrading a single-node system to an HA pair is not supported. If you want to sw
 
 Cloud Volumes ONTAP can run on either a Reserved or On-demand VM instance from your cloud provider. Solutions that use other VM instance types aren't supported.
 
-For supported instances specifications, refer to the https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview[Microsoft Azure documentation^].
+For supported instance specifications, refer to the https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview[Microsoft Azure documentation^].
 
 === Single-node systems
 
@@ -166,20 +166,20 @@ a|
 ====
 * E4ds_v4 
 * E8ds_v4 
-* E32ds_v4 ^3^
-* E48ds_v4 ^3^
-* E80ids_v4 ^3^
+* E32ds_v4 ^8^
+* E48ds_v4 ^8^
+* E80ids_v4 ^8^
 ====
 
 .Edsv5 series
 [%collapsible]
 ====
-* E4ds_v5 
-* E8ds_v5 
-* E20ds_v5 ^3^
-* E32ds_v5 ^3^
-* E48ds_v5 ^3^
-* E64ds_v5 ^3^
+* E4ds_v5 ^3^
+* E8ds_v5 ^3^
+* E20ds_v5 ^3,8^
+* E32ds_v5 ^3,8^
+* E48ds_v5 ^3,8^
+* E64ds_v5 ^3,8^
 * E104ids_v5 ^7^
 ====
 
@@ -198,9 +198,9 @@ a|
 ====
 * E4s_v3 ^1^
 * E8s_v3 ^1^
-* E32s_v3 ^1,3^
-* E48s_v3 ^1,3^
-* E64is_v3 ^1,3^
+* E32s_v3 ^1,8^
+* E48s_v3 ^1,8^
+* E64is_v3 ^1,8^
 ====
 
 .Lsv3 series
@@ -231,8 +231,8 @@ a|
 .Edsv4 series
 [%collapsible]
 ====
-* E4ds_v4 ^3^
-* E8ds_v4 ^3^
+* E4ds_v4 ^8^
+* E8ds_v4 ^8^
 * E4ds_v5 
 * E8ds_v5 
 ====
@@ -262,22 +262,22 @@ a|
 .Edsv4 series
 [%collapsible]
 ====
-* E4ds_v4 ^3^
-* E8ds_v4 ^3^
-* E32ds_v4 ^3^
-* E48ds_v4 ^3^
-* E80ids_v4 ^3^
+* E4ds_v4 ^8^
+* E8ds_v4 ^8^
+* E32ds_v4 ^8^
+* E48ds_v4 ^8^
+* E80ids_v4 ^8^
 ====
 
 .Edsv5 Series
 [%collapsible]
 ====
-* E4ds_v5 
-* E8ds_v5 
-* E20ds_v5 ^3^
-* E32ds_v5 ^3^
-* E48ds_v5 ^3^
-* E64ds_v5 ^3^
+* E4ds_v5 ^3^
+* E8ds_v5 ^3^
+* E20ds_v5 ^3,8^
+* E32ds_v5 ^3,8^
+* E48ds_v5 ^3,8^
+* E64ds_v5 ^3,8^
 * E104ids_v5 ^7^
 ====
 
@@ -295,9 +295,9 @@ a|
 ====
 * E4s_v3 ^1^
 * E8s_v3 ^1^
-* E32s_v3 ^1,3^
-* E48s_v3 ^1,3^
-* E64is_v3 ^1,3^
+* E32s_v3 ^1,8^
+* E48s_v3 ^1,8^
+* E64is_v3 ^1,8^
 ====
 .Lsv3 series
 [%collapsible]
@@ -319,16 +319,17 @@ Notes:
 +
 The minimum ONTAP version required for configuring Flash Cache on Azure is 9.13.1 GA.
 
-. ^3^ These VM types use an https://docs.microsoft.com/en-us/azure/virtual-machines/windows/disks-enable-ultra-ssd[Ultra SSD^] for VNVRAM, which provides better write performance.
-+
-If you choose any of these VM types when you deploy a new Cloud Volumes ONTAP system, you can't change to another VM type that _doesn't_ use an Ultra SSD for VNVRAM. For example, you can't change from E8ds_v4 to E8s_v3, but you can change from E8ds_v4 to E32ds_v4 because both of those VM types use Ultra SSDs. Conversely, if you deployed Cloud Volumes ONTAP using any other VM type, you won't be able to change to another that uses an Ultra SSD for VNVRAM. For example, you can't change E8s_v3, which doesn't use Ultra SSD for VNVRAM, to E8ds_v4 that does.
-+
-Similarly, if you choose Premium SSD Managed Disks for an environment that fulfils the https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-ha-azure.html#ha-single-availability-zone-configuration-with-shared-managed-disks[criteria^] for Premium SSD v2 Managed Disks, the Console automatically deploys Premium SSD v2 Managed Disks. You cannot switch to Premium SSD v1 Managed Disks.
-+
+. ^3^ Edsv5-series VMs are supported for new deployments of Cloud Volumes ONTAP 9.14.1 and later. You can change or upgrade your existing Edsv4 VM type to Edsv5.
 . ^4^ For information about the supported disk types in single node deployments, refer to link:reference-configs-azure.html#azure-single-node[Azure (single node)]. High write speed is supported with all instance types when using a single-node system. You can enable high write speed from the Console during deployment or any time after. https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-write-speed.html[Learn more about choosing a write speed^]. Enhanced write performance is enabled when using SSDs.
 . ^5^ Beginning on August 11, 2025, the Cloud Volumes ONTAP Optimized license is deprecated and will no longer be available for purchase or renewal in the Azure marketplace for pay-as-you-go (PAYGO) subscriptions. For more information, refer to https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/whats-new.html#11-august-2025[End of availability of Optimized licenses^].
 . ^6^ Edsv6 VM types are supported for new deployments of Cloud Volumes ONTAP 9.17.1 and later. You cannot switch an existing deployment with any other VM type, for example, from Edsv5 to Edsv6; only size changes among Edsv6 variants (for example E20ds_v6 → E32ds_v6) are supported. For information about this VM type, refer to the https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/edsv6-series?tabs=sizebasic[Azure documentation: Edsv6 sizes series^].
-. ^7^ The Ebdsv5 and E104ids_v5 VMs are available for new deployments and upgrade of Cloud Volumes ONTAP 9.18.1 and later. You can change or upgrade your existing Edsv4, Edsv5, or other Ebdsv5 VMs types to Ebdsv5. You can upgrade Ebdsv5 or Eidsv5 VMs to E104ids_v5.
+. ^7^ The Ebdsv5 and E104ids_v5 VMs are available for new deployments and upgrades of Cloud Volumes ONTAP 9.18.1 and later. You can change or upgrade your existing Edsv4, Edsv5, or other Ebdsv5 VM types to Ebdsv5. You can upgrade Ebdsv5 or Eidsv5 VMs to E104ids_v5.
+
+. ^8^ These VM types use an https://docs.microsoft.com/en-us/azure/virtual-machines/windows/disks-enable-ultra-ssd[Ultra SSD^] for VNVRAM, which provides better write performance.
++
+If you choose any of these VM types when you deploy a new Cloud Volumes ONTAP system, you can't change to another VM type that _doesn't_ use an Ultra SSD for VNVRAM. For example, you can't change from E8ds_v4 to E8s_v3, but you can change from E8ds_v4 to E32ds_v4 because both of those VM types use Ultra SSDs. Conversely, if you deployed Cloud Volumes ONTAP using any other VM type, you won't be able to change to another that uses an Ultra SSD for VNVRAM. For example, you can't change E8s_v3, which doesn't use Ultra SSD for VNVRAM, to E8ds_v4 that does.
++
+Similarly, if you choose Premium SSD Managed Disks for an environment that fulfills the https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-ha-azure.html#ha-single-availability-zone-configuration-with-shared-managed-disks[criteria^] for Premium SSD v2 Managed Disks, the Console automatically deploys Premium SSD v2 Managed Disks. You cannot switch to Premium SSD v1 Managed Disks.
 
 --
 
@@ -365,13 +366,13 @@ a|
 .Edsv4 series
 [%collapsible]
 ====
-* E4ds_v4 ^3^
+* E4ds_v4 ^8^
 ====
 
 .Edsv5 series
 [%collapsible]
 ====
-* E4ds_v5
+* E4ds_v5 ^3^
 ====
 
 .Edsv6 series
@@ -405,13 +406,13 @@ a|
 .Edsv4 series
 [%collapsible]
 ====
-* E8ds_v4 ^3^
+* E8ds_v4 ^8^
 ====
 
 .Edsv5 series
 [%collapsible]
 ====
-* E8ds_v5
+* E8ds_v5 ^3^
 ====
 
 .Lsv3 series
@@ -442,26 +443,26 @@ a|
 .Esv3 series
 [%collapsible]
 ====
-* E32s_v3 ^1,3^
-* E48s_v3 ^1,3^
-* E64is_v3 ^1,3^
+* E32s_v3 ^1,8^
+* E48s_v3 ^1,8^
+* E64is_v3 ^1,8^
 ====
 
 .Edsv4 series
 [%collapsible]
 ====
-* E32ds_v4 ^3^
-* E48ds_v4 ^3^
-* E80ids_v4 ^3^
+* E32ds_v4 ^8^
+* E48ds_v4 ^8^
+* E80ids_v4 ^8^
 ====
 
 .Edsv5 series
 [%collapsible]
 ====
-* E20ds_v5 ^3^
-* E32ds_v5 ^3^
-* E48ds_v5 ^3^
-* E64ds_v5 ^3^
+* E20ds_v5 ^3,8^
+* E32ds_v5 ^3,8^
+* E48ds_v5 ^3,8^
+* E64ds_v5 ^3,8^
 * E104ids_v5 ^7^
 ====
 
@@ -503,30 +504,30 @@ a|
 ====
 * E4s_v3 ^1^
 * E8s_v3 ^1^
-* E32s_v3 ^1,3^
-* E48s_v3 ^1,3^
-* E64is_v3 ^1,3^
+* E32s_v3 ^1,8^
+* E48s_v3 ^1,8^
+* E64is_v3 ^1,8^
 ====
 
 .Edsv4 series
 [%collapsible]
 ====
-* E4ds_v4 ^3^
-* E8ds_v4 ^3^
-* E32ds_v4 ^3^
-* E48ds_v4 ^3^
-* E80ids_v4 ^3^
+* E4ds_v4 ^8^
+* E8ds_v4 ^8^
+* E32ds_v4 ^8^
+* E48ds_v4 ^8^
+* E80ids_v4 ^8^
 ====
 
 .Edsv5 series
 [%collapsible]
 ====
-* E4ds_v5 
-* E8ds_v5 
-* E20ds_v5 ^3^
-* E32ds_v5 ^3^
-* E48ds_v5 ^3^
-* E64ds_v5 ^3^
+* E4ds_v5 ^3^
+* E8ds_v5 ^3^
+* E20ds_v5 ^3,8^
+* E32ds_v5 ^3,8^
+* E48ds_v5 ^3,8^
+* E64ds_v5 ^3,8^
 * E104ids_v5 ^7^
 ====
 
@@ -561,18 +562,20 @@ Notes:
 
 . ^2^ This VM type includes local NVMe storage, which Cloud Volumes ONTAP uses as _Flash Cache_. Flash Cache speeds access to data through real-time intelligent caching of recently read user data and NetApp metadata. It is effective for random read-intensive workloads, including databases, email, and file services. https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-flash-cache.html[Learn more^].
 
-. ^3^ These VM types use an https://docs.microsoft.com/en-us/azure/virtual-machines/windows/disks-enable-ultra-ssd[Ultra SSD^] for VNVRAM, which provides better write performance.
-+
-If you choose any of these VM types when you deploy a new Cloud Volumes ONTAP system, you can't change to another VM type that _doesn't_ use an Ultra SSD for VNVRAM. For example, you can't change from E8ds_v4 to E8s_v3, but you can change from E8ds_v4 to E32ds_v4 because both of those VM types use Ultra SSDs. Conversely, if you deployed Cloud Volumes ONTAP using any other VM type, you won't be able to change to another that uses an Ultra SSD for VNVRAM. For example, you can't change E8s_v3, which doesn't use Ultra SSD for VNVRAM, to E8ds_v4 that does.
-+
-Similarly, if you choose Premium SSD Managed Disks for an environment that fulfils the https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-ha-azure.html#ha-single-availability-zone-configuration-with-shared-managed-disks[criteria^] for Premium SSD v2 Managed Disks, the Console automatically deploys Premium SSD v2 Managed Disks. You cannot switch to Premium SSD v1 Managed Disks.
+. ^3^ Edsv5-series VMs are supported for new deployments of Cloud Volumes ONTAP 9.14.1 and later. You can change or upgrade your existing Edsv4 VM type to Edsv5.
 . ^4^ High write speed is supported with all instance types when using a single-node system. You can enable high write speed from the Console during deployment or any time after. https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-write-speed.html[Learn more about choosing a write speed^]. Enhanced write performance is enabled when using SSDs.
 
-. ^5^Data tiering to Azure Blob storage isn't supported with PAYGO Explore. 
+. ^5^ Data tiering to Azure Blob storage isn't supported with PAYGO Explore. 
 
 . ^6^ Edsv6 VM types are supported for new deployments of Cloud Volumes ONTAP 9.17.1 and later. You cannot switch an existing deployment with any other VM type, for example, from Edsv5 to Edsv6; only size changes among Edsv6 variants (for example E20ds_v6 → E32ds_v6) are supported. For information about this VM type, refer to the https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/edsv6-series?tabs=sizebasic[Azure documentation: Edsv6 sizes series^].
 
-. ^7^ The Ebdsv5 and E104ids_v5 VMs are available for new deployments and upgrade of Cloud Volumes ONTAP 9.18.1 and later. You can change or upgrade your existing Edsv4, Edsv5, or other Ebdsv5 VMs types to Ebdsv5. You can upgrade Ebdsv5 or Eidsv5 VMs to E104ids_v5.
+. ^7^ The Ebdsv5 and E104ids_v5 VMs are available for new deployments and upgrades of Cloud Volumes ONTAP 9.18.1 and later. You can change or upgrade your existing Edsv4, Edsv5, or other Ebdsv5 VM types to Ebdsv5. You can upgrade Ebdsv5 or Eidsv5 VMs to E104ids_v5.
+
+. ^8^ These VM types use an https://docs.microsoft.com/en-us/azure/virtual-machines/windows/disks-enable-ultra-ssd[Ultra SSD^] for VNVRAM, which provides better write performance.
++
+If you choose any of these VM types when you deploy a new Cloud Volumes ONTAP system, you can't change to another VM type that _doesn't_ use an Ultra SSD for VNVRAM. For example, you can't change from E8ds_v4 to E8s_v3, but you can change from E8ds_v4 to E32ds_v4 because both of those VM types use Ultra SSDs. Conversely, if you deployed Cloud Volumes ONTAP using any other VM type, you won't be able to change to another that uses an Ultra SSD for VNVRAM. For example, you can't change E8s_v3, which doesn't use Ultra SSD for VNVRAM, to E8ds_v4 that does.
++
+Similarly, if you choose Premium SSD Managed Disks for an environment that fulfills the https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-ha-azure.html#ha-single-availability-zone-configuration-with-shared-managed-disks[criteria^] for Premium SSD v2 Managed Disks, the Console automatically deploys Premium SSD v2 Managed Disks. You cannot switch to Premium SSD v1 Managed Disks.
 --
 =====
 
@@ -729,13 +732,13 @@ Notes:
 
 . ^3^ Multiple availability zone support starts from ONTAP version 9.13.1. 
 
-. ^4^ Multiple availability zone support starts from ONTAP version 9.14.1 RC1.  
+. ^4^ Edsv5-series VMs are supported for new deployments of Cloud Volumes ONTAP 9.14.1 and later in single and multiple availability zone configurations. You can change or upgrade your existing Edsv4 VM type to Edsv5.  
 
 . ^5^ This VM type includes local NVMe storage, which Cloud Volumes ONTAP uses as _Flash Cache_. Flash Cache speeds access to data through real-time intelligent caching of recently read user data and NetApp metadata. It is effective for random read-intensive workloads, including databases, email, and file services. https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-flash-cache.html[Learn more^].
-. ^6^ If you choose Premium SSD Managed Disks for an environment that fulfils the https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-ha-azure.html#ha-single-availability-zone-configuration-with-shared-managed-disks[criteria^] for Premium SSD v2 Managed Disks, the Console automatically deploys Premium SSD v2 Managed Disks. You cannot switch to Premium SSD v1 Managed Disks. For information about the internal disks for system data for HA deployments single and multiple availability zones, refer to link:reference-configs-azure.html#azure-ha-pair[Azure (HA pair)].
+. ^6^ If you choose Premium SSD Managed Disks for an environment that fulfills the https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-ha-azure.html#ha-single-availability-zone-configuration-with-shared-managed-disks[criteria^] for Premium SSD v2 Managed Disks, the Console automatically deploys Premium SSD v2 Managed Disks. You cannot switch to Premium SSD v1 Managed Disks. For information about the internal disks for system data for HA deployments in single and multiple availability zones, refer to link:reference-configs-azure.html#azure-ha-pair[Azure (HA pair)].
 . ^7^ Beginning on August 11, 2025, the Cloud Volumes ONTAP Optimized license is deprecated and will no longer be available for purchase or renewal in the Azure marketplace for pay-as-you-go (PAYGO) subscriptions. https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/whats-new.html#11-august-2025[End of availability of Optimized licenses^].
 . ^8^ Edsv6 VM types are supported for new deployments of Cloud Volumes ONTAP 9.17.1 and later. You cannot switch an existing deployment with any other VM type, for example, from Edsv5 to Edsv6; only size changes among Edsv6 variants (for example E20ds_v6 → E32ds_v6) are supported. For information about this VM type, refer to the https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/edsv6-series?tabs=sizebasic[Azure documentation: Edsv6 sizes series^].
-. ^9^ The Ebdsv5 and E104ids_v5 VMs are available for new deployments and upgrade of Cloud Volumes ONTAP 9.18.1 and later. You can change or upgrade your existing Edsv4, Edsv5, or other Ebdsv5 VMs types to Ebdsv5. You can upgrade Ebdsv5 or Eidsv5 VMs to E104ids_v5.
+. ^9^ The Ebdsv5 and E104ids_v5 VMs are available for new deployments and upgrades of Cloud Volumes ONTAP 9.18.1 and later. You can change or upgrade your existing Edsv4, Edsv5, or other Ebdsv5 VM types to Ebdsv5. You can upgrade Ebdsv5 or Eidsv5 VMs to E104ids_v5.
 
 
 //. PAYGO Explore isn't supported with HA pairs in Azure.
@@ -796,10 +799,10 @@ a|
 .Edsv5 series
 [%collapsible]
 ====
-* E20ds_v5 ^1^
-* E32ds_v5 ^1^
-* E48ds_v5 ^1^
-* E64ds_v5 ^1^
+* E20ds_v5 ^1,8^
+* E32ds_v5 ^1,8^
+* E48ds_v5 ^1,8^
+* E64ds_v5 ^1,8^
 * E104ids_v5 ^7^
 ====
 
@@ -847,12 +850,12 @@ a|
 .Edsv5 series
 [%collapsible]
 ====
-* E4ds_v5
-* E8ds_v5 
-* E20ds_v5 ^1^
-* E32ds_v5 ^1^
-* E48ds_v5 ^1^
-* E64ds_v5 ^1^
+* E4ds_v5 ^8^
+* E8ds_v5 ^8^
+* E20ds_v5 ^1,8^
+* E32ds_v5 ^1,8^
+* E48ds_v5 ^1,8^
+* E64ds_v5 ^1,8^
 * E104ids_v5 ^7^
 ====
 
@@ -892,7 +895,8 @@ Notes:
 . ^5^ This VM type includes local NVMe storage, which Cloud Volumes ONTAP uses as _Flash Cache_. Flash Cache speeds access to data through real-time intelligent caching of recently read user data and NetApp metadata. It is effective for random read-intensive workloads, including databases, email, and file services. https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-flash-cache.html[Learn more^].
 
 . ^6^ Edsv6 VM types are supported for new deployments of Cloud Volumes ONTAP 9.17.1 and later. You cannot switch an existing deployment with any other VM type, for example, from Edsv5 to Edsv6; only size changes among Edsv6 variants (for example E20ds_v6 → E32ds_v6) are supported. For information about this VM type, refer to the https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/edsv6-series?tabs=sizebasic[Azure documentation: Edsv6 sizes series^].
-. ^7^ The Ebdsv5 and E104ids_v5 VMs are available for new deployments and upgrade of Cloud Volumes ONTAP 9.18.1 and later. You can change or upgrade your existing Edsv4, Edsv5, or other Ebdsv5 VMs types to Ebdsv5. You can upgrade Ebdsv5 or Eidsv5 VMs to E104ids_v5.
+. ^7^ The Ebdsv5 and E104ids_v5 VMs are available for new deployments and upgrades of Cloud Volumes ONTAP 9.18.1 and later. You can change or upgrade your existing Edsv4, Edsv5, or other Ebdsv5 VM types to Ebdsv5. You can upgrade Ebdsv5 or Eidsv5 VMs to E104ids_v5.
+. ^8^ Edsv5-series VMs are supported for new deployments of Cloud Volumes ONTAP 9.14.1 and later in single and multiple availability zone configurations. You can change or upgrade your existing Edsv4 VM type to Edsv5. 
 
 //. PAYGO Explore isn't supported with HA pairs in Azure.
 
@@ -952,11 +956,11 @@ a|
 .Edsv5 series
 [%collapsible]
 ====
-* E8ds_v5 
-* E20ds_v5 ^1^
-* E32ds_v5 ^1^
-* E48ds_v5 ^1^
-* E64ds_v5 ^1^
+* E8ds_v5 ^5^
+* E20ds_v5 ^1,5^
+* E32ds_v5 ^1,5^
+* E48ds_v5 ^1,5^
+* E64ds_v5 ^1,5^
 ====
 
 a|
@@ -983,7 +987,7 @@ a|
 .Edsv5 series
 [%collapsible]
 ====
-* E8ds_v5 
+* E8ds_v5 ^5^
 ====
 
 a|
@@ -1017,11 +1021,11 @@ a|
 .Edsv5 series
 [%collapsible]
 ====
-* E8ds_v5 
-* E20ds_v5 ^1^
-* E32ds_v5 ^1^
-* E48ds_v5 ^1^
-* E64ds_v5 ^1^
+* E8ds_v5 ^5^
+* E20ds_v5 ^1,5^
+* E32ds_v5 ^1,5^
+* E48ds_v5 ^1,5^
+* E64ds_v5 ^1,5^
 ====
 
 | Supported disk types 3+| Page blobs
@@ -1036,6 +1040,7 @@ Notes:
 
 . ^3^ These VMs are only supported in deployments of Cloud Volumes ONTAP 9.11.1 or earlier. With these VM types you can upgrade an existing page blob deployment from Cloud Volumes ONTAP 9.11.1 to 9.12.1. You cannot perform new page blob deployments with Cloud Volumes ONTAP 9.12.1 or above. 
 . ^4^ Beginning on August 11, 2025, the Cloud Volumes ONTAP Optimized license is deprecated and will no longer be available for purchase or renewal in the Azure marketplace for pay-as-you-go (PAYGO) subscriptions. For more information, refer to https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/whats-new.html#11-august-2025[End of availability of Optimized licenses^].
+. ^5^ Edsv5-series VMs are supported for new deployments of Cloud Volumes ONTAP 9.14.1 and later. You can change or upgrade your existing Edsv4 VM type to Edsv5. 
 
 --
 //Don't update anything under this. No page blob support for new deployments after 9.12.1 (tentative release).
@@ -1076,7 +1081,7 @@ a|
 .Edsv5 series
 [%collapsible]
 ====
-* E8ds_v5
+* E8ds_v5 ^4^
 ====
 
 a|
@@ -1106,10 +1111,10 @@ a|
 .Edsv5 series
 [%collapsible]
 ====
-* E20ds_v5 ^1^
-* E32ds_v5 ^1^
-* E48ds_v5 ^1^
-* E64ds_v5 ^1^
+* E20ds_v5 ^1,4^
+* E32ds_v5 ^1,4^
+* E48ds_v5 ^1,4^
+* E64ds_v5 ^1,4^
 ====
 
 a|
@@ -1143,12 +1148,12 @@ a|
 .Edsv5 series
 [%collapsible]
 ====
-* E4ds_v5 
-* E8ds_v5 
-* E20ds_v5 ^1^
-* E32ds_v5 ^1^
-* E48ds_v5 ^1^
-* E64ds_v5 ^1^
+* E4ds_v5 ^4^
+* E8ds_v5 ^4^
+* E20ds_v5 ^1,4^
+* E32ds_v5 ^1,4^
+* E48ds_v5 ^1,4^
+* E64ds_v5 ^1,4^
 ====
 
 | Supported data disk types 3+| Page blobs
@@ -1163,6 +1168,7 @@ Notes:
 
 . ^3^ These VMs are only supported in deployments of Cloud Volumes ONTAP 9.11.1 or earlier. With these VM types you can upgrade an existing page blob deployment from Cloud Volumes ONTAP 9.11.1 to 9.12.1. You cannot perform new page blob deployments with Cloud Volumes ONTAP 9.12.1 or above. 
 
+. ^4^ Edsv5-series VMs are supported for new deployments of Cloud Volumes ONTAP 9.14.1 and later. You can change or upgrade your existing Edsv4 VM type to Edsv5. 
 --
 =====
 
@@ -1246,3 +1252,5 @@ For Azure region support, refer to https://www.netapp.com/cloud-volumes-ontap/su
 * https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-pageblob-overview[Microsoft Azure documentation: Overview of Azure page blobs^]
 
 * https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-azure.html[Review storage limits for Cloud Volumes ONTAP in Azure^]
+
+//BLUEXPDOC-1579 
